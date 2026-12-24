@@ -1,6 +1,6 @@
 // ignore_for_file: public_member_api_docs
 
-import 'package:ht/ht.dart' show Headers, HttpMethod, Request, RequestInit;
+import 'package:ht/ht.dart' show Headers, Request, RequestInit;
 
 import 'http_host.dart';
 
@@ -27,9 +27,10 @@ NodeRequestHeadSnapshot nodeRequestHeadFromHost(
     method: method,
     url: nodeIncomingMessageUrl(request),
     rawHeaders: rawHeaders,
-    rawBody: _shouldBridgeBody(method: method)
-        ? nodeIncomingMessageBody(request)
-        : null,
+    rawBody: switch (method?.toUpperCase()) {
+      null || 'GET' || 'HEAD' => null,
+      _ => nodeIncomingMessageBody(request),
+    },
   );
 }
 
@@ -51,7 +52,7 @@ Request nodeRequestFromHeadSnapshot(
   return Request(
     uri,
     RequestInit(
-      method: HttpMethod.parse(snapshot.method ?? 'GET'),
+      method: snapshot.method,
       headers: _headersFromRaw(snapshot.rawHeaders),
       body: _bodyFromRaw(snapshot.rawBody),
     ),
@@ -95,12 +96,4 @@ Object? _bodyFromRaw(Object? rawBody) {
     List<int>() => rawBody,
     _ => null,
   };
-}
-
-bool _shouldBridgeBody({required String? method}) {
-  final resolvedMethod = switch (method) {
-    null => HttpMethod.get,
-    _ => HttpMethod.parse(method),
-  };
-  return resolvedMethod.allowsRequestBody;
 }

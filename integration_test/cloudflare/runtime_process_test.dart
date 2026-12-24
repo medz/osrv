@@ -72,7 +72,7 @@ void main() {
   );
 
   test(
-    'cloudflare worker serves requests over wrangler local dev',
+    'cloudflare worker serves HTTP and upgrades WebSockets in wrangler local dev',
     () async {
       if (!await commandAvailable('npm')) {
         markTestSkipped('npm is not available in the current environment');

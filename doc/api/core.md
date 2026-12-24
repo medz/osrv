@@ -23,10 +23,20 @@ websocket surface.
 
 `osrv` re-exports these request primitives from `package:ht/ht.dart`:
 - `Headers`
-- `Request`
-- `Response`
+- `HttpMethod`
+- `Request` and `RequestInit`
+- `Response` and `ResponseInit`
 
 `Server.fetch(...)` always works with these types, regardless of the selected runtime.
+
+Use strings for request methods, for example `request.method == 'POST'` or
+`RequestInit(method: 'PROPFIND')`. If you already have an `HttpMethod` enum
+value, pass its `.value`. Read a streaming body directly with `await for` or
+call `body.stream()`.
+
+To upgrade a WebSocket, return the exact response from
+`context.webSocket!.accept(...)`. A standalone `Response.switchingProtocols()`
+has no accepted connection and will be rejected by the runtime.
 
 ## `Server`
 

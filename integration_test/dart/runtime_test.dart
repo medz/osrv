@@ -105,10 +105,7 @@ void main() {
     final server = Server(
       fetch: (request, context) => throw StateError('boom'),
       onError: (error, stackTrace, context) {
-        return Response(
-          null,
-          const ResponseInit(status: HttpStatus.switchingProtocols),
-        );
+        return Response.switchingProtocols();
       },
     );
 
@@ -161,13 +158,13 @@ void main() {
     final server = Server(
       fetch: (request, context) async {
         final uri = Uri.parse(request.url);
-        expect(request.method, HttpMethod.post);
+        expect(request.method, 'POST');
         expect(uri.path, '/echo');
         expect(uri.queryParameters['x'], '1');
         expect(request.headers.get('x-test-header'), 'yes');
         expect(await request.text(), 'payload');
         return Response.json({
-          'method': request.method.value,
+          'method': request.method,
           'query': uri.queryParameters['x'],
           'header': request.headers.get('x-test-header'),
         });
@@ -270,10 +267,7 @@ void main() {
   test('raw 101 responses are rejected outside websocket accept()', () async {
     final server = Server(
       fetch: (request, context) {
-        return Response(
-          null,
-          const ResponseInit(status: HttpStatus.switchingProtocols),
-        );
+        return Response.switchingProtocols();
       },
     );
 

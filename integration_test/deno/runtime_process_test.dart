@@ -52,8 +52,8 @@ void main() {
       'request': {'hasWebSocket': true, 'upgrade': false},
     });
 
-    final postMeta = await send(
-      uri.resolve('/meta'),
+    final postUpgrade = await send(
+      uri.resolve('/chat'),
       method: 'POST',
       headers: {
         'connection': 'keep-alive, Upgrade',
@@ -61,20 +61,10 @@ void main() {
         'sec-websocket-protocol': 'chat, superchat',
       },
     );
-    expect(jsonDecode(await postMeta.transform(utf8.decoder).join()), {
-      'runtime': 'deno',
-      'kind': 'server',
-      'capabilities': {
-        'streaming': true,
-        'websocket': true,
-        'fileSystem': true,
-        'backgroundTask': true,
-        'rawTcp': true,
-        'nodeCompat': true,
-      },
-      'lifecycle': {'onStartHasDeno': true, 'onStartHasServer': true},
-      'request': {'hasWebSocket': true, 'upgrade': false},
-    });
+    // A POST cannot upgrade. Deno may reject the handshake before the
+    // request reaches the chat handler, which otherwise returns 426.
+    expect(postUpgrade.statusCode, anyOf(400, 426));
+    await postUpgrade.drain<void>();
 
     final echo = await send(
       uri.resolve('/echo?mode=full'),

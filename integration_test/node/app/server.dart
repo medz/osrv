@@ -100,7 +100,7 @@ Future<void> main() async {
           }
           return Response('upgrade required', const ResponseInit(status: 426));
         case '/raw-101-upgrade':
-          return Response(null, const ResponseInit(status: 101));
+          return Response.switchingProtocols();
         case '/upgrade-http-response':
           return Response(
             'bad upgrade',

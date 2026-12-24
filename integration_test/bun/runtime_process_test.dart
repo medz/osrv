@@ -134,7 +134,9 @@ void main() {
     await expectWebSocketEcho(uri);
     await expectWebSocketProtocolErrorTeardown(
       uri,
-      expectedCloseCodes: const {null},
+      // Depending on the Bun version, invalid UTF-8 closes the connection
+      // directly or sends a close frame with code 1007.
+      expectedCloseCodes: const {null, 1007},
     );
     final closing = await send(uri.resolve('/wait-close'));
     expect(closing.statusCode, 200);

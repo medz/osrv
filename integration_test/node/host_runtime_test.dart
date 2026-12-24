@@ -178,7 +178,7 @@ void main() {
             final extension = context.extension<NodeRuntimeExtension>();
             final uri = Uri.parse(request.url);
             return Response.json({
-              'method': request.method.value,
+              'method': request.method,
               'path': uri.path,
               'query': uri.queryParameters['mode'],
               'header': request.headers.get('x-test'),
@@ -246,7 +246,7 @@ void main() {
       Server(
         fetch: (request, context) => throw StateError('boom'),
         onError: (error, stackTrace, context) {
-          return Response(null, const ResponseInit(status: 101));
+          return Response.switchingProtocols();
         },
       ),
       host: '127.0.0.1',
@@ -974,7 +974,7 @@ void main() {
   );
 }
 
-const _nonPreReadRequestMethods = ['POST', 'GET', 'HEAD'];
+const _nonPreReadRequestMethods = ['POST', 'GET', 'HEAD', 'PROPFIND'];
 
 Future<void> _expectNodeRuntimeDoesNotPreReadRequestStream(
   String method,
@@ -991,9 +991,7 @@ Future<void> _expectNodeRuntimeDoesNotPreReadRequestStream(
         await releaseResponse.future;
         return Response(
           null,
-          ResponseInit(
-            headers: Headers()..set('x-method', request.method.value),
-          ),
+          ResponseInit(headers: Headers()..set('x-method', request.method)),
         );
       },
     ),
@@ -1057,9 +1055,7 @@ Future<void> _expectNodeRuntimeBridgesRequestStreamAfterHeadersAreFlushed(
         }
         return Response(
           null,
-          ResponseInit(
-            headers: Headers()..set('x-method', request.method.value),
-          ),
+          ResponseInit(headers: Headers()..set('x-method', request.method)),
         );
       },
     ),

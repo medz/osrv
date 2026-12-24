@@ -1,5 +1,17 @@
 ## Unreleased
 
+## 0.7.0
+
+- **Breaking** — Upgraded to `ht` 0.6.1. Use strings for `Request.method` and
+  `RequestInit.method`, for example `'POST'` or `HttpMethod.post.value`.
+  A body is now a byte stream. Use `body` or `body.stream()` in place of the
+  former `body.stream` getter.
+- The Node adapter accepts extension methods such as `PROPFIND` without
+  eagerly reading the request body.
+- Dart multipart parsing rejects parts whose disposition is not `form-data`.
+- WebSocket adapters use the dedicated 101 response from `ht`. Applications
+  still upgrade through `context.webSocket!.accept(...)`.
+
 ## 0.6.0
 
 ### Runtime
