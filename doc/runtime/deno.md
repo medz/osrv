@@ -136,6 +136,8 @@ Current `deno` runtime websocket behavior:
 
 - `context.capabilities.websocket == true`
 - `context.webSocket` is always present for request handlers
+- a WebSocket upgrade requires GET. Deno may reject an invalid handshake
+  before invoking the application handler
 - `accept(...)` validates the selected protocol against the client handshake
 - returning a manual HTTP `101` without `context.webSocket.accept(...)` is rejected as invalid runtime usage
 - upgrades stay request-scoped in both the public API and the underlying Deno host model
