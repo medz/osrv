@@ -3,7 +3,7 @@ library;
 
 import 'dart:io';
 
-import 'package:ht/ht.dart' show HttpMethod, Request;
+import 'package:osrv/osrv.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -31,7 +31,7 @@ void main() {
     final request = Request(httpRequest);
     final clone = request.clone();
 
-    expect(request.method, HttpMethod.post);
+    expect(request.method, 'POST');
     expect(request.url, 'http://127.0.0.1:$port/upload?q=1');
     expect(request.keepalive, isTrue);
     expect(request.headers.get('content-type'), 'text/plain;charset=utf-8');
@@ -46,5 +46,23 @@ void main() {
 
     final clientResponse = await clientResponseFuture;
     await clientResponse.drain<void>();
+  });
+
+  test('formData rejects an attachment sent as a form field', () async {
+    final request = Request(
+      'http://localhost/upload',
+      RequestInit(
+        method: 'POST',
+        headers: {'content-type': 'multipart/form-data; boundary=upload'},
+        body:
+            '--upload\r\n'
+            'Content-Disposition: attachment; name="file"; filename="a.txt"\r\n'
+            '\r\n'
+            'data\r\n'
+            '--upload--\r\n',
+      ),
+    );
+
+    await expectLater(request.formData(), throwsFormatException);
   });
 }

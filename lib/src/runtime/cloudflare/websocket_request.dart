@@ -1,6 +1,6 @@
 // ignore_for_file: public_member_api_docs
 
-import 'package:ht/ht.dart' show Headers, Response, ResponseInit;
+import 'package:ht/ht.dart' show Response;
 import 'package:web/web.dart' as web;
 
 import '../../core/websocket.dart';
@@ -64,9 +64,8 @@ final class CloudflareWebSocketRequest implements WebSocketRequest {
       handler: handler,
       protocol: protocol,
     );
-    final response = Response(
-      null,
-      ResponseInit(status: 101, headers: Headers({'upgrade': 'websocket'})),
+    final response = Response.switchingProtocols(
+      headers: {'upgrade': 'websocket'},
     );
     _acceptedResponse = response;
     return response;

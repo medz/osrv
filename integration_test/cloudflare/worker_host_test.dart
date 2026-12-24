@@ -309,7 +309,7 @@ void main() {
       Server(
         fetch: (request, context) => throw StateError('boom'),
         onError: (error, stackTrace, context) {
-          return Response(null, const ResponseInit(status: 101));
+          return Response.switchingProtocols();
         },
       ),
     );
@@ -376,7 +376,7 @@ void main() {
       defineFetchExport(
         Server(
           fetch: (request, context) {
-            return Response(null, const ResponseInit(status: 101));
+            return Response.switchingProtocols();
           },
         ),
       );
@@ -435,7 +435,7 @@ void main() {
       Server(
         fetch: (request, context) {
           entered.complete();
-          return Response(request.method.value);
+          return Response(request.method);
         },
       ),
     );

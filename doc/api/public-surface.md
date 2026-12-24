@@ -23,8 +23,11 @@ Stable exports:
 
 ```dart
 Headers
+HttpMethod
 Request
+RequestInit
 Response
+ResponseInit
 
 RuntimeCapabilities
 RuntimeConfigurationError

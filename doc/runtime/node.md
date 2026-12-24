@@ -19,6 +19,12 @@ final runtime = await serve(
 );
 ```
 
+## Request methods
+
+The Node adapter passes the method string through to `Request`. Extension
+methods such as `PROPFIND` can carry a streaming body. The adapter skips the
+body for `GET` and `HEAD`.
+
 ## Host Requirements
 
 The `node` runtime requires:

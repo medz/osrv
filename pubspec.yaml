@@ -1,6 +1,6 @@
 name: osrv
 description: Unified Dart server runtime for Dart, Node, Bun, Deno, Cloudflare, Vercel, and Netlify.
-version: 0.6.0
+version: 0.7.0
 homepage: https://github.com/medz/osrv
 repository: https://github.com/medz/osrv
 issue_tracker: https://github.com/medz/osrv/issues
@@ -11,7 +11,7 @@ environment:
 
 dependencies:
   crypto: ^3.0.6
-  ht: ^0.3.1
+  ht: ^0.6.1
   web: ^1.1.1
   web_socket: ^1.0.1
 

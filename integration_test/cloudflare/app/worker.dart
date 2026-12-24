@@ -27,7 +27,7 @@ void main() {
           });
         case '/echo':
           return Response.json({
-            'method': request.method.value,
+            'method': request.method,
             'path': uri.path,
             'query': uri.queryParameters['mode'],
             'header': request.headers.get('x-test'),
@@ -64,7 +64,7 @@ void main() {
             }
           });
         case '/raw-101':
-          return Response(null, const ResponseInit(status: 101));
+          return Response.switchingProtocols();
         case '/error':
           throw StateError('boom');
         default:

@@ -1,6 +1,6 @@
 // ignore_for_file: public_member_api_docs
 
-import 'package:ht/ht.dart' show Response, ResponseInit;
+import 'package:ht/ht.dart' show Response;
 
 import '../../core/websocket.dart';
 
@@ -51,7 +51,7 @@ final class NodeWebSocketRequest implements WebSocketRequest {
       handler: handler,
       protocol: protocol,
     );
-    final response = Response(null, const ResponseInit(status: 101));
+    final response = Response.switchingProtocols();
     _acceptedResponse = response;
     return response;
   }

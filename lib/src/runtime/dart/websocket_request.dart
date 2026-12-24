@@ -2,7 +2,7 @@
 
 import 'dart:io';
 
-import 'package:ht/ht.dart' show Response, ResponseInit;
+import 'package:ht/ht.dart' show Response;
 
 import '../../core/websocket.dart';
 
@@ -54,10 +54,7 @@ final class DartWebSocketRequest implements WebSocketRequest {
       protocol: protocol,
     );
 
-    final response = Response(
-      null,
-      const ResponseInit(status: HttpStatus.switchingProtocols),
-    );
+    final response = Response.switchingProtocols();
     _acceptedResponse = response;
     return response;
   }

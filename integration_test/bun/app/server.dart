@@ -69,7 +69,7 @@ Future<void> main() async {
           });
         case '/echo':
           return Response.json({
-            'method': request.method.value,
+            'method': request.method,
             'path': uri.path,
             'query': uri.queryParameters['mode'],
             'header': request.headers.get('x-test'),
